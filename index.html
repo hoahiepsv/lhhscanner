@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>LHH SCANNER</title>
+<meta name="claude:search" content="Ứng dụng quét tài liệu tiếng Việt: chụp bằng camera máy tính hoặc điện thoại, nạp nhiều ảnh, tự nhận diện 4 góc và nắn phẳng thành hình chữ nhật, kéo chỉnh góc bằng tay, chọn bộ lọc làm rõ chữ, lưu ảnh hoặc ghép thành PDF. Tương tự CamScanner. Document scanner app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Lê Hòa Hiệp">
+<meta name="theme-color" content="#1b45d7">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon-512.png">
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(fonts/be-vietnam-pro-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-800-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1016);--ink:light-dark(#10131c,#f1f2f6);--mut:light-dark(#555b6b,#a7adbd);--line:light-dark(#dcdfe8,#2b2f3c);--card:light-dark(#f3f4f7,#191c26);--blue:#1b45d7;--blueink:light-dark(#1b45d7,#9db3ff);--hot:#ff5a1f;
+--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
+@supports not (color:light-dark(red,red)){:root{--bg:#fff;--ink:#10131c;--mut:#555b6b;--line:#dcdfe8;--card:#f3f4f7;--blueink:#1b45d7}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;background:var(--card);white-space:nowrap}
+.btn.hot{background:var(--hot);color:#1d0a02}.btn.blue{background:var(--blue);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.500 7H7l1.700-2.500h6.600L17 7h2.500A1.500 1.500 0 0 1 21 8.500v9A1.500 1.500 0 0 1 19.500 19h-15A1.500 1.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5.500 3.500 3.500 3-3 4.500 4.500"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4 16v3.500h16V16"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m-4 3.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8.500 0 1 13h9l1-13M10 11v5m4-5v5"/></symbol>
+<symbol id="i-rr" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100L19 9m0-5v5h-5"/></symbol>
+<symbol id="i-rl" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100L5 9m0-5v5h5"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4"/><path d="m8.500 9.500 7-1 .5 7-7 .5z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-fl" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+</defs></svg>
+
+<style>
+#top{background:var(--blue);color:#fff;padding:calc(10px + var(--st)) calc(16px + var(--sr)) 10px calc(16px + var(--sl));display:flex;align-items:center;gap:12px}
+#top img{width:42px;height:42px;border-radius:10px;flex:none}#top h1{font-size:20px;line-height:1.15;margin:0;font-weight:800}#top p{margin:1px 0 0;font-size:13.500px;color:#dfe6ff}#top a{color:#fff;white-space:nowrap}
+#hero{background:var(--blue);color:#fff;min-height:calc(100dvh - 140px);display:grid;align-content:center}#hero>div{width:100%;max-width:1240px;margin:auto;padding:14px 16px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:center}
+#hero h2{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}#hero p{margin:0 0 22px;max-width:42ch;color:#e6ebff}
+#hero .row{display:flex;flex-wrap:wrap;gap:10px}#hero .btn:not(.hot){background:#fff;color:#10131c}
+#hero svg.art{width:100%;height:auto;max-height:52vh;display:block}
+.beam{animation:beam 4s ease-in-out infinite alternate}@keyframes beam{to{transform:translateY(236px)}}
+@media(max-width:640px){#hero>div{grid-template-columns:minmax(0,1fr);padding-top:0}#hero svg.art{order:-1;max-height:34vh}#hero .btn{flex:1}}
+</style>
+<header id="top"><img id="logo" alt="" width="42" height="42"><div><h1>LHH SCANNER</h1><p>Tác giả: Lê Hòa Hiệp · <a href="tel:0983676470">0983.676.470</a></p></div></header>
+
+<section id="hero" hidden><div>
+<div><h2>Chụp nghiêng, ra bản scan thẳng</h2><p>Ứng dụng tự tìm 4 góc tờ giấy, cắt khít mép, nắn thành hình chữ nhật và làm rõ chữ. Ảnh chỉ xử lý trên máy của bạn.</p>
+<div class="row"><button class="btn hot" data-act="cam"><svg class="i"><use href="#i-cam"/></svg>Chụp tài liệu</button><button class="btn" data-act="pick"><svg class="i"><use href="#i-img"/></svg>Nạp ảnh</button></div></div>
+<svg class="art" viewBox="0 0 560 360" role="img" aria-label="Tờ giấy chụp nghiêng được nắn thành trang chữ nhật">
+<path d="M60 92 222 48l58 218L88 316z" fill="#cfd9ff"/><path d="m92 118 104-29M99 144l122-34M106 170l122-34M113 196l108-30M120 222l122-34M127 248l70-20" stroke="#5f7ce6" stroke-width="7" stroke-linecap="round"/>
+<g fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="m68 122-8-30 30-8M192 56l30-8 8 30M272 236l8 30-31 8M119 308l-31 8-4-31"/></g>
+<path d="M294 172c14-10 24-10 36 0m-10-10 11 11-14 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348 40h184v262H348z" fill="#fff"/><path d="M370 74h88M370 106h140M370 136h140M370 166h122M370 196h140M370 226h140M370 256h78" stroke="#10131c" stroke-width="8" stroke-linecap="round"/><path class="beam" d="M336 52h208" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/></svg>
+</div></section>
+
+<style>
+#lib{max-width:1240px;margin:auto;padding:18px calc(16px + var(--sr)) calc(110px + var(--sb)) calc(16px + var(--sl))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.bar h2{font-size:22px;margin:0}.bar button{min-height:44px;padding:0 10px;color:var(--blueink);font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
+.pg{background:var(--card);border-radius:12px;overflow:hidden;position:relative}.pg.drag{opacity:.4}.pg.over{outline:3px solid var(--hot)}
+.pg .im{display:grid;place-items:center;width:100%;height:210px;padding:12px}.pg .im img{max-width:100%;max-height:186px;box-shadow:0 1px 5px #0004;display:block}
+.wait{color:var(--mut);font-size:15px;animation:wt 1s ease-in-out infinite alternate}@keyframes wt{to{opacity:.35}}.pg .ft{display:flex;align-items:center;justify-content:space-between;padding:0 2px 2px}.pg .ft button{width:40px;height:44px;display:grid;place-items:center;border-radius:8px}.pg .ft button:disabled{opacity:.25}.pg .ft b{font-size:15px}
+.pg .ck{position:absolute;top:4px;left:4px;width:44px;height:44px;display:grid;place-items:center}.pg .ck span{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #8b91a1;display:grid;place-items:center;color:transparent}.pg .ck[aria-pressed=true] span{background:var(--blue);border-color:var(--blue);color:#fff}.pg .ck svg{width:16px;height:16px;stroke-width:3}
+.pg .warn{position:absolute;left:8px;right:8px;top:178px;background:var(--hot);color:#1d0a02;font-size:13px;font-weight:600;border-radius:6px;text-align:center;padding:2px 4px;pointer-events:none}
+#dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl));display:flex;gap:8px;justify-content:center;z-index:3}#dock .btn{flex:1;max-width:220px;padding:0 10px}
+#foot{text-align:center;color:var(--mut);font-size:14px;padding:22px 16px calc(28px + var(--sb))}
+#drop{position:fixed;inset:0;background:#1b45d7e6;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;z-index:30;pointer-events:none}
+#busy{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:40}#busy>div{background:var(--bg);border-radius:14px;padding:20px 24px;width:min(320px,86vw)}#busy progress{width:100%;height:10px;accent-color:var(--hot);margin-top:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--sb));background:#10131c;color:#fff;border-radius:10px;padding:6px 8px 6px 16px;min-height:48px;display:flex;gap:12px;align-items:center;z-index:50;width:max-content;max-width:92vw;box-shadow:0 4px 20px #0006}#toast button{color:#ffb08f;font-weight:700;min-height:40px;padding:0 10px}
+</style>
+<main id="lib" hidden>
+<div class="bar"><h2 id="count">0 trang</h2><div><button id="selall">Chọn tất cả</button><button id="clear">Xóa</button></div></div>
+<div id="grid"></div>
+</main>
+<footer id="foot" hidden>LHH SCANNER · Tác giả: Lê Hòa Hiệp · 0983.676.470</footer>
+<nav id="dock" hidden><button class="btn" data-act="pick"><svg class="i"><use href="#i-img"/></svg>Nạp ảnh</button><button class="btn hot" data-act="cam"><svg class="i"><use href="#i-cam"/></svg>Chụp</button><button class="btn blue" id="export"><svg class="i"><use href="#i-out"/></svg><span id="exl">Xuất</span></button></nav>
+<input id="file" type="file" accept="image/*" multiple hidden><input id="snap" type="file" accept="image/*" capture="environment" hidden>
+
+<style>
+.view{position:fixed;inset:0;background:#0f1118;color:#f1f2f6;z-index:10;display:flex;flex-direction:column;color-scheme:dark}
+.vtop{display:flex;align-items:center;gap:6px;padding:calc(6px + var(--st)) calc(8px + var(--sr)) 6px calc(8px + var(--sl))}.ib{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;flex:none}.ib[aria-pressed=true]{background:#ffb08f;color:#1d0a02}.ib:disabled{opacity:.3}
+.view select{background:#262a37;border:0;border-radius:8px;min-height:44px;padding:0 10px;font-size:16px}
+#cam-v .vtop select{flex:1;max-width:340px;margin:0 auto}
+#cwrap{flex:1;position:relative;overflow:hidden;background:#000;min-height:0}#video,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#ov{pointer-events:none}
+#focus{position:absolute;width:74px;height:74px;margin:-37px;border:2px solid #fff;border-radius:8px;pointer-events:none}
+#hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000b;border-radius:8px;padding:6px 14px;font-weight:600;font-size:15px;width:max-content;max-width:92%;text-align:center}
+#meter{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(280px,76%);background:#000b;border-radius:8px;padding:6px 12px 10px;font-size:14px}#meter div{height:6px;background:#444a5c;border-radius:3px;margin-top:5px}#meter i{display:block;height:100%;border-radius:3px;background:#ff5a1f;width:0}#meter i.ok{background:#fff}
+#nocam{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#0f1118}#nocam p{margin:0;max-width:44ch}
+.cbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 16px calc(14px + var(--sb));gap:10px}#shot{width:76px;height:76px;border-radius:50%;background:var(--hot);border:5px solid #fff}#shot:active{transform:scale(.94)}#shot:disabled{opacity:.5}
+#hires[aria-pressed=true]{background:#ffb08f;color:#1d0a02}.cl{justify-self:start;display:flex;flex-wrap:wrap;gap:8px}#autoc,#hires{min-height:44px;border-radius:10px;padding:0 14px;background:#262a37;font-weight:600;font-size:15px}#autoc[aria-pressed=true]{background:#ffb08f;color:#1d0a02}#done{justify-self:end;display:flex;align-items:center;gap:8px;min-height:50px;font-weight:600}#done img{width:40px;height:50px;object-fit:cover;border-radius:5px;background:#262a37}
+#zoom{position:absolute;right:4px;top:50%;width:200px;transform:translate(84px,-50%) rotate(-90deg);accent-color:var(--hot)}
+</style>
+<section class="view" id="cam-v" hidden aria-label="Chụp tài liệu">
+<div class="vtop"><button class="ib" id="cx" aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button><select id="devs" aria-label="Chọn camera"></select><button class="ib" id="torch" aria-label="Đèn flash" aria-pressed="false" hidden><svg class="i"><use href="#i-fl"/></svg></button></div>
+<div id="cwrap"><video id="video" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="focus" hidden></div><div id="hint">Đang mở camera…</div><input id="zoom" type="range" aria-label="Thu phóng" hidden><div id="meter"><span id="mt">Độ nét</span><div><i id="mb"></i></div></div>
+<div id="nocam" hidden><p id="nct"></p><button class="btn hot" id="native">Chụp bằng ứng dụng camera</button><button class="btn" data-act="pick" style="background:#262a37">Nạp ảnh có sẵn</button></div></div>
+<div class="cbar"><div class="cl"><button id="autoc" aria-pressed="false">Tự chụp</button><button id="hires" aria-pressed="false">Nét cao</button></div><button id="shot" aria-label="Chụp"></button><button id="done"><span id="dn">Xong</span><img id="last" alt="" hidden></button></div>
+</section>
+
+<style>
+#ed-b{flex:1;display:flex;min-height:0}#stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#stage>canvas,#svg{position:absolute}#svg{overflow:visible;inset:0;width:100%;height:100%}
+#svg circle{fill:#ff5a1f55;stroke:#ff5a1f;stroke-width:3;cursor:grab}#svg rect{fill:#fff;stroke:#ff5a1f;stroke-width:2;cursor:grab}#svg circle:focus-visible{stroke:#fff;outline:none}
+#loupe{position:absolute;width:132px;height:132px;border-radius:50%;border:3px solid #fff;pointer-events:none;box-shadow:0 2px 14px #000a}
+#side{width:340px;padding:8px 16px 16px;overflow:auto;display:flex;flex-direction:column;gap:14px;background:#171a24}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#262a37;border-radius:10px;padding:4px;flex:none}.tabs button{min-height:42px;border-radius:7px;font-weight:600}.tabs [aria-selected=true]{background:#fff;color:#10131c}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tools button{background:#262a37;border-radius:10px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;padding:4px}.tools button:disabled{opacity:.35}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+#fl-l{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#fl-l button{font-size:13px;line-height:1.25;padding:3px 3px 6px;border-radius:9px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px}#fl-l button[aria-pressed=true]{border-color:var(--hot);background:#262a37}#fl-l canvas{width:100%;height:76px;object-fit:cover;object-position:top;border-radius:5px;background:#262a37}
+.sl{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:8px;font-size:15px}.sl input{accent-color:var(--hot);height:36px;width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+#side .btn{background:#262a37}#side .btn.hot{background:var(--hot)}#pos{flex:1;text-align:center;font-weight:600}
+#spin{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000b;border-radius:8px;padding:5px 14px;font-size:14px}
+@media(max-width:760px),(orientation:portrait){#ed-b{flex-direction:column}#side{width:auto;padding:10px calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl));gap:10px;max-height:52%;flex:none}#fl-l{display:flex;overflow-x:auto}#fl-l button{flex:0 0 74px}.tools{grid-template-columns:repeat(6,1fr);gap:5px}.tools button{font-size:13px;line-height:1.2;min-height:62px}.sl input{height:30px}}
+@media(max-width:480px){.tools{grid-template-columns:repeat(3,1fr)}.tools button{min-height:44px;flex-direction:row;gap:6px}.tools svg{width:18px;height:18px}}
+</style>
+<section class="view" id="ed-v" hidden aria-label="Chỉnh trang">
+<div class="vtop"><button class="ib" id="ex" aria-label="Quay lại danh sách"><svg class="i"><use href="#i-l"/></svg></button><button class="ib" id="prev" aria-label="Trang trước"><svg class="i"><use href="#i-l"/></svg></button><span id="pos"></span><button class="ib" id="next" aria-label="Trang sau"><svg class="i"><use href="#i-r"/></svg></button><button class="ib" id="edel" aria-label="Xóa trang"><svg class="i"><use href="#i-del"/></svg></button></div>
+<div id="ed-b"><div id="stage"><canvas id="cv"></canvas><svg id="svg"></svg><canvas id="loupe" width="264" height="264" hidden></canvas><div id="spin" hidden>Đang xử lý…</div></div>
+<div id="side"><div class="tabs" role="tablist"><button role="tab" id="t-crop">Cắt góc</button><button role="tab" id="t-fil">Bộ lọc</button></div>
+<div id="p-crop" style="display:contents"><div class="tools"><button id="redo"><svg class="i"><use href="#i-auto"/></svg>Tự nhận</button><button id="whole"><svg class="i"><use href="#i-full"/></svg>Cả ảnh</button><button id="undo"><svg class="i"><use href="#i-undo"/></svg>Hoàn tác</button><button data-rot="-90"><svg class="i"><use href="#i-rl"/></svg>Xoay trái</button><button data-rot="90"><svg class="i"><use href="#i-rr"/></svg>Xoay phải</button><button id="snapb"><svg class="i"><use href="#i-ok"/></svg>Hút mép</button></div>
+<label class="lab">Tỉ lệ trang<select id="paper"><option value="auto">Tự động</option><option value="a4">A4 / A5</option><option value="letter">Letter</option><option value="card">Thẻ, CCCD</option><option value="vuong">Vuông</option></select></label><button class="btn hot" id="gofil">Cắt và chọn bộ lọc</button></div>
+<div id="p-fil" style="display:contents"><div id="fl-l"></div>
+<label class="sl">Độ sáng<input type="range" id="bright" min="-50" max="50"><output></output></label><label class="sl">Tương phản<input type="range" id="contrast" min="-50" max="50"><output></output></label><label class="sl">Độ nét<input type="range" id="sharp" min="-50" max="100"><output></output></label>
+<div style="display:flex;gap:8px"><button class="btn" id="reset" style="flex:none">Đặt lại</button><button class="btn hot" id="all" style="flex:1">Áp dụng cho mọi trang</button></div></div>
+</div></div></section>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(480px,94vw);background:var(--bg);color:var(--ink);max-height:92dvh}dialog::backdrop{background:#000a}
+#exf{padding:18px 20px calc(20px + var(--sb));display:grid;gap:14px}#exf h2{margin:0;font-size:22px}#exf .hd{display:flex;justify-content:space-between;align-items:center}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border-radius:10px;padding:4px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.seg span{display:grid;place-items:center;min-height:42px;border-radius:7px;font-weight:600;font-size:15px;text-align:center;line-height:1.2}.seg input:checked+span{background:var(--blue);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--hot)}
+.fd{display:grid;gap:5px;font-size:15px;color:var(--mut)}.fd input,.fd select{min-height:46px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%;font-size:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#exf .act{display:flex;gap:10px}#exf .act .btn{flex:1}#exn{margin:0;font-size:14px;color:var(--mut)}
+</style>
+<dialog id="dlg"><form id="exf" method="dialog"><div class="hd"><h2 id="exh">Xuất tài liệu</h2><button class="ib" type="button" id="dx" aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="seg" role="radiogroup" aria-label="Định dạng"><label><input type="radio" name="fmt" value="pdf" checked><span>PDF</span></label><label><input type="radio" name="fmt" value="jpg"><span>Ảnh JPG</span></label><label><input type="radio" name="fmt" value="png"><span>Ảnh PNG</span></label><label><input type="radio" name="fmt" value="long"><span>Ghép 1 ảnh</span></label></div>
+<label class="fd">Tên file<input id="fname" autocomplete="off" spellcheck="false" maxlength="120"></label>
+<div id="pdfo" class="two"><label class="fd">Khổ giấy<select id="psize"><option value="a4">A4</option><option value="a5">A5</option><option value="letter">Letter</option><option value="fit">Vừa theo ảnh</option></select></label><label class="fd">Số ảnh mỗi trang<select id="nup"><option>1</option><option>2</option><option>4</option></select></label><label class="fd">Lề trang<select id="margin"><option value="0">Không lề</option><option value="5">5 mm</option><option value="10">10 mm</option></select></label></div>
+<label class="fd">Chất lượng<select id="qual"><option value="hi">Cao, nét nhất</option><option value="mid">Vừa, gửi Zalo và email</option><option value="lo">Nhỏ, tiết kiệm dung lượng</option></select></label>
+<p id="exn"></p><div class="act"><button type="button" class="btn" id="shareb" hidden><svg class="i"><use href="#i-share"/></svg>Chia sẻ</button><button type="button" class="btn hot" id="save"><svg class="i"><use href="#i-out"/></svg>Lưu file</button></div></form></dialog>
+
+<div id="drop" hidden>Thả ảnh vào đây</div>
+<div id="busy" hidden role="status"><div><span id="bt"></span><progress id="bp" max="1" value="0"></progress></div></div>
+<div id="toast" hidden role="status"><span></span><button hidden>Hoàn tác</button></div>
+<script src="native.js"></script>
+<script src="core.js"></script>
+<script src="gpu.js"></script>
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
